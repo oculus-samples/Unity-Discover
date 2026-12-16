@@ -6,7 +6,6 @@ using Meta.Utilities;
 using Meta.Utilities.Input;
 using UnityEngine;
 using UnityEngine.XR;
-using UnityEngine.XR.Interaction.Toolkit;
 
 namespace Meta.Utilities.Input
 {
@@ -43,7 +42,7 @@ namespace Meta.Utilities.Input
 
             // just doing a query here seems to "wake up" the capacitive touch inputs
             var device = InputDevices.GetDeviceAtXRNode(m_isLeftHand ? XRNode.LeftHand : XRNode.RightHand);
-            _ = InputHelpers.IsPressed(device, InputHelpers.Button.PrimaryTouch, out _);
+            _ = device.TryGetFeatureValue(CommonUsages.primaryTouch, out bool _);
         }
 
         protected virtual void Update()

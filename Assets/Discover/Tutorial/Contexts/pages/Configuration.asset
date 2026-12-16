@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Configuration
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Configuration
   m_hierarchyName: Configuration
   m_context: {fileID: 11400000, guid: 9f11e759625f24c468381131c2c86c51, type: 2}
@@ -20,7 +20,7 @@ MonoBehaviour:
   m_overrideMarkdownText: "# Project Configuration\n\nTo make this project functional
     in the editor and on a device, some initial setup is necessary.\n\n## Application
     Configuration\n\nTo run the project and use platform services, create an application
-    on the [Meta Quest Developer Center](https://developers.meta.com/horizon/).\n\nFor
+    on the [Meta Quest Developer Dashboard](https://developers.meta.com/horizon/manage).\n\nFor
     device operation, you need a Quest application, and for editor operation, a PC
     VR application. The following sections describe the necessary configuration.\n\n###
     Data Use Checkup\n\nSpecify the type of data required for the application in

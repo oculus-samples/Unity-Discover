@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 12/14/2026
+### Update
+Update to Unity 6000.3.13f1 (URP 17.3, OpenXR 1.16).
+Update to Meta XR SDKs v210 (Core, Interaction, Platform, MR Utility Kit) and Meta XR Audio SDK v209.
+Remove the Meta XR Simulator package: the simulator is now a standalone app. In the Editor, Discover loads the simulator's synthetic environment room when one runs.
+Use the URP Render Graph (Compatibility Mode is deprecated in Unity 6).
+Update the colocation package and the Meta Tutorial Framework (1.0.7).
+
 ## 10/20/2026
 ### Update
 Add the Unity Pipeline package (com.unity.pipeline) so the Unity CLI can drive the Editor.

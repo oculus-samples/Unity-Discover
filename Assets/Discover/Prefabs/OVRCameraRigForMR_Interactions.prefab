@@ -1108,6 +1108,10 @@ PrefabInstance:
       propertyPath: _trackingToWorldTransformer
       value: 
       objectReference: {fileID: 5262831492900081116}
+    - target: {fileID: 5644741646226152107, guid: 73d20e33f17456f48855e37ea11b9b67, type: 3}
+      propertyPath: _monoBehaviours.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5907850908191675127, guid: 73d20e33f17456f48855e37ea11b9b67, type: 3}
       propertyPath: _handler
       value: 
@@ -1869,6 +1873,10 @@ PrefabInstance:
       propertyPath: _trackingToWorldTransformer
       value: 
       objectReference: {fileID: 5262831492900081116}
+    - target: {fileID: 5644741646226152107, guid: 73d20e33f17456f48855e37ea11b9b67, type: 3}
+      propertyPath: _monoBehaviours.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5907850908191675127, guid: 73d20e33f17456f48855e37ea11b9b67, type: 3}
       propertyPath: _handler
       value: 

@@ -100,3 +100,7 @@ Assets/Samples/Meta XR Interaction SDK OVR Samples.meta
 
 # Unity Pipeline package local settings
 ProjectSettings/Packages/com.unity.pipeline/
+
+# Created by Meta XR SDK 2xx with your LAN IP and an access token: never commit
+Assets/Resources/DevAgentSettings.asset
+Assets/Resources/DevAgentSettings.asset.meta

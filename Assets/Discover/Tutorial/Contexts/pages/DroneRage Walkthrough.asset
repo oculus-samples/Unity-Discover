@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 645f4231a451006409b7afbabdd9f82d, type: 3}
   m_Name: DroneRage Walkthrough
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.MetaHubWalkthroughPage
   m_displayName: DroneRage Walkthrough
   m_hierarchyName: 
   m_context: {fileID: 11400000, guid: a00182d481e2a8c488b83532d9d2dd4c, type: 2}

@@ -34,6 +34,9 @@ TagManager:
   - QDSUITextSecondaryInvertedColor
   - QDSUITextInvertedColor
   - QDSUIBackplateGradient
+  - QDSUIBackplate
+  - QDSUILineDrawing
+  - QDSUIToggleThumbnail
   layers:
   - Default
   - TransparentFX

@@ -15,9 +15,9 @@ It was built using the [Unity engine](https://unity.com/) with [Photon Fusion](h
 ## How to Run the Project in Unity
 
 1. [Configure the project](./Documentation/Configuration.md) with Meta Quest and Photon
-2. Make sure you're using  *Unity 6000.0.59f2* or newer.
+2. Make sure you're using  *Unity 6000.3.13f1* or newer.
 3. Load the [Assets/Discover/Scenes/Discover](./Assets/Discover/Scenes/Discover.unity) scene.
-4. To test in the Editor, you'll need to use Quest Link:
+4. To test in the Editor, use Quest Link or the Meta XR Simulator:
     <details>
       <summary><b>Quest Link</b></summary>
 
@@ -27,12 +27,19 @@ It was built using the [Unity engine](https://unity.com/) with [Photon Fusion](h
     - With the headset on, select "Desktop" from the control panel in front of you. You should see your desktop in VR.
     - Navigate to Unity and press "Play"; the application should launch on your headset automatically.
     </details>
+    <details>
+      <summary><b>Meta XR Simulator</b></summary>
+
+    - Install the [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started) app (it is no longer a Unity package).
+    - In Unity, activate it with its icon next to the "Play" button (or **Window > Meta > Meta XR Simulator > Activate**), then press "Play".
+    - When a synthetic environment (room) runs in the simulator, Discover loads that room; otherwise it loads the Fake Room.
+    </details>
 
 ## Dependencies
 
 This project uses the following plugins and software:
 
-- [Unity](https://unity.com/download) 6000.0.59f2 or newer
+- [Unity](https://unity.com/download) 6000.3.13f1 or newer
 - [Dependencies Hunter](https://github.com/AlexeyPerov/Unity-Dependencies-Hunter.git#upm)
 - [Meta Avatars SDK](https://developers.meta.com/horizon/downloads/package/meta-avatars-sdk/)
 - [Meta XR Utilities](https://developers.meta.com/horizon/documentation/unity/unity-package-manager/)

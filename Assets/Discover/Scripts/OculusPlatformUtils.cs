@@ -23,6 +23,7 @@ namespace Discover
 
         private static User s_loggedInUser = null;
         private static ulong? s_userDeviceGeneratedUid;
+        private static Task<bool> s_initTask;
 
         public static async Task<bool> InitializeAndValidate(Action<string> onError = null)
         {
@@ -42,17 +43,30 @@ namespace Discover
             return true;
         }
 
-        public static async Task<bool> Init(Action<string> onError = null)
+        public static Task<bool> Init(Action<string> onError = null)
         {
             if (Core.IsInitialized())
             {
-                return true;
+                return Task.FromResult(true);
             }
 
+            // Core.IsInitialized() only turns true once AsyncInitialize completes, so callers share one initialization.
+            // A faulted initialization (e.g. no app ID set) is retried by the next call.
+            if (s_initTask == null || s_initTask.IsFaulted)
+            {
+                s_initTask = InitPlatform(onError);
+            }
+
+            return s_initTask;
+        }
+
+        private static async Task<bool> InitPlatform(Action<string> onError)
+        {
             Debug.Log("Initializing Oculus Platform SDK");
             var coreInitResult = await Core.AsyncInitialize().Gen();
             if (coreInitResult.IsError)
             {
+                s_initTask = null;
                 LogError(INITIALIZED_ERROR_MSG, coreInitResult.GetError());
                 onError?.Invoke(INITIALIZED_ERROR_MSG);
                 return false;
@@ -101,10 +115,11 @@ namespace Discover
 
         private static async Task<bool> LoadLoggedInUser(Action<string> onError = null)
         {
-            // call Init in case it wasn't done yet, we don't await as the request will be queued
-#pragma warning disable CS4014
-            _ = Init();
-#pragma warning restore CS4014
+            // Platform requests fail until the platform is initialized, so wait for it.
+            if (!await Init())
+            {
+                return false;
+            }
 
             var loggedInUserRequest = Users.GetLoggedInUser();
             if (loggedInUserRequest == null)
@@ -118,9 +133,10 @@ namespace Discover
                 return false;
             }
 
-            if (loggedInUserResult.Type == Message.MessageType.User_GetLoggedInUser)
+            var loggedInUser = loggedInUserResult.GetUser();
+            if (loggedInUser != null)
             {
-                s_loggedInUser = loggedInUserResult.GetUser();
+                s_loggedInUser = loggedInUser;
                 Debug.Log(
                     $"OculusPlatform - Logged in as {s_loggedInUser.DisplayName} ({s_loggedInUser.OculusID}, {s_loggedInUser.ID})"
                 );
@@ -134,7 +150,7 @@ namespace Discover
 
         private static void LogError(string msg, Error error)
         {
-            Debug.LogError($"[OculusPlatformUtils] {msg}: {error.Message}({error.Code})");
+            Debug.LogError($"[OculusPlatformUtils] {msg}: {error?.Message}({error?.Code})");
         }
     }
 }

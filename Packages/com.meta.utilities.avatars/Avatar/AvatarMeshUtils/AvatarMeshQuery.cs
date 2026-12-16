@@ -99,7 +99,7 @@ namespace Meta.Utilities.Avatars
                 return m_boneInfo[jointType];
             }
 
-            var entityId = GetEntityId();
+            var entityId = GetAvatarEntityId();
             var nodes = QueryJointTypeNodes(entityId, stackalloc[] { jointType });
 
             if (nodes?.Length > 0 && nodes[0] is { } node)
@@ -138,7 +138,7 @@ namespace Meta.Utilities.Avatars
             {
                 if (jointIndexToBoneIndex.TryGetValue(i, out var jointIndex))
                 {
-                    ret.Add(jointIndex, OvrAvatar2Entity_GetNodeName(GetEntityId(), pose.GetNodeIdAtIndex(i)));
+                    ret.Add(jointIndex, OvrAvatar2Entity_GetNodeName(GetAvatarEntityId(), pose.GetNodeIdAtIndex(i)));
                 }
             }
             return ret;
@@ -209,7 +209,7 @@ namespace Meta.Utilities.Avatars
 
         public IEnumerable<(string BoneName, Vector3 VertPosition, float VertBoneWeight)> GetAllVertices()
         {
-            _ = ovrAvatar2Entity_GetPose(GetEntityId(), out var pose, out _);
+            _ = ovrAvatar2Entity_GetPose(GetAvatarEntityId(), out var pose, out _);
             var boneNames = GetBoneIndexNames(pose);
 
             foreach (var (pos, weight) in m_avatarMeshData.Positions.Zip(m_avatarMeshData.Weights))
@@ -259,7 +259,7 @@ namespace Meta.Utilities.Avatars
         private Vector3? IntersectLinePlane(Vector3 point1, Vector3 point2, Vector3 planePoint, Vector3 planeNormal) =>
             IntersectLinePlane(point1, point2, planePoint, planeNormal, out var intersection) ? intersection : null;
 
-        private ovrAvatar2EntityId GetEntityId()
+        private ovrAvatar2EntityId GetAvatarEntityId()
         {
             if (m_avatarEntity is AvatarEntity ent)
                 return ent.EntityId;

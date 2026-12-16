@@ -29,11 +29,11 @@
       "hash": "dbd76ed996483d219c39d240f785b1790aa039ed"
     },
     "com.meta.tutorial.framework": {
-      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework",
+      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.7",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "85e9c82b403d2f0f0cdb2e454ae0ffd4c08de05b"
+      "hash": "bb8a79a76d17c3036d50ca2e040cb26292433223"
     },
     "com.meta.utilities": {
       "version": "file:com.meta.utilities",
@@ -60,18 +60,20 @@
       }
     },
     "com.meta.xr.colocation": {
-      "version": "https://github.com/oculus-samples/Unity-LocalMultiplayerMR.git?path=colocation-package#075b8f0e1641bc6cacef05a57f25e82b985cb4bb",
+      "version": "https://github.com/oculus-samples/Unity-LocalMultiplayerMR.git?path=colocation-package#4be833d70528dccd99ac0f5e07b6a7ad44a7cfac",
       "depth": 0,
       "source": "git",
-      "dependencies": {},
-      "hash": "075b8f0e1641bc6cacef05a57f25e82b985cb4bb"
+      "dependencies": {
+        "com.unity.collections": "1.2.4"
+      },
+      "hash": "4be833d70528dccd99ac0f5e07b6a7ad44a7cfac"
     },
     "com.meta.xr.mrutilitykit": {
-      "version": "81.0.0",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.meta.xr.sdk.core": "81.0.0",
+        "com.meta.xr.sdk.core": "210.0.0",
         "com.unity.textmeshpro": "3.0.6",
         "com.unity.ai.navigation": "1.1.4",
         "com.unity.nuget.newtonsoft-json": "3.0.2"
@@ -79,7 +81,7 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.audio": {
-      "version": "81.0.0",
+      "version": "209.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {},
@@ -107,14 +109,22 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.core": {
-      "version": "81.0.0",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
-      "dependencies": {},
+      "dependencies": {
+        "com.unity.xr.hands": "1.7.2",
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0",
+        "com.unity.modules.unitywebrequestaudio": "1.0.0"
+      },
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.interaction": {
-      "version": "81.0.0",
+      "version": "210.0.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -124,29 +134,24 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.interaction.ovr": {
-      "version": "81.0.0",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.meta.xr.sdk.core": "81.0.0",
-        "com.meta.xr.sdk.interaction": "81.0.0"
+        "com.meta.xr.sdk.core": "210.0.0",
+        "com.meta.xr.sdk.interaction": "210.0.0"
       },
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.platform": {
-      "version": "81.0.0",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.ugui": "1.0.0"
+        "com.unity.ugui": "1.0.0",
+        "com.unity.inputsystem": "1.7.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
       },
-      "url": "https://packages.unity.com"
-    },
-    "com.meta.xr.simulator": {
-      "version": "81.0.0",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {},
       "url": "https://packages.unity.com"
     },
     "com.unity.ai.navigation": {
@@ -381,6 +386,19 @@
       "source": "registry",
       "dependencies": {
         "com.unity.modules.xr": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.xr.hands": {
+      "version": "1.7.3",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.xr": "1.0.0",
+        "com.unity.inputsystem": "1.3.0",
+        "com.unity.mathematics": "1.2.6",
+        "com.unity.xr.core-utils": "2.2.0",
+        "com.unity.xr.management": "4.0.1"
       },
       "url": "https://packages.unity.com"
     },

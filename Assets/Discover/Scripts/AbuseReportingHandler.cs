@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 using System;
+using System.Collections;
 using Meta.Utilities;
 using Meta.XR.Samples;
 using Oculus.Platform;
@@ -19,9 +20,11 @@ namespace Discover
 
         public Action<Message<string>> OnReportButtonClicked;
 
-        private void Start()
+        private IEnumerator Start()
         {
             DontDestroyOnLoad(gameObject);
+            // The Platform SDK only registers the callback once it is initialized (AppStartup initializes it).
+            yield return new WaitUntil(Core.IsInitialized);
             AbuseReport.SetReportButtonPressedNotificationCallback(OnReportButtonPressed);
         }
 

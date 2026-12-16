@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 645f4231a451006409b7afbabdd9f82d, type: 3}
   m_Name: Project Walkthrough
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.MetaHubWalkthroughPage
   m_displayName: Project Walkthrough
   m_hierarchyName: 
   m_context: {fileID: 11400000, guid: a4252863d8fafee4e8871a08c6e4436b, type: 2}
