@@ -54,7 +54,8 @@ namespace MRBike
         {
             if (m_removeGrabbableOnComplete && m_grabbedObject)
             {
-                m_grabbedObject.SetActive(false);
+                // The part is usually still in the user's hand: release it cleanly before deactivating it.
+                GrabbableReleaseUtility.ReleaseAndDeactivate(m_grabbedObject);
                 if (m_grabbedObject.TryGetComponent<BikeVisibleObject>(out var bikeObj))
                 {
                     bikeObj.Hide();

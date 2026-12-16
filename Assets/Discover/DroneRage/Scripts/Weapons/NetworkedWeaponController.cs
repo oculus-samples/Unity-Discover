@@ -53,6 +53,9 @@ namespace Discover.DroneRage.Weapons
 
         public Weapon ControlledWeapon => m_controlledWeapon;
 
+        private Player.Player m_deathSubscribedOwner;
+        private bool m_isDropped;
+
         private void Start()
         {
             m_controlledWeapon.HitHandler = new NetworkedWeaponHitHandler(m_controlledWeapon);
@@ -66,6 +69,13 @@ namespace Discover.DroneRage.Weapons
             }
             
             DroneRageGameController.WhenInstantiated(c => c.OnGameOver += OnGameOver);
+        }
+
+        private void OnDestroy()
+        {
+            SubscribeToOwnerDeath(null);
+            if (DroneRageGameController.Instance != null)
+                DroneRageGameController.Instance.OnGameOver -= OnGameOver;
         }
 
         private void OnEnable()
@@ -158,9 +168,24 @@ namespace Discover.DroneRage.Weapons
         private static void OnOwnerChanged(Changed<NetworkedWeaponController> changed)
         {
             var player = changed.Behaviour.Owner;
+            changed.Behaviour.SubscribeToOwnerDeath(player);
             if (player != null)
             {
                 changed.Behaviour.m_powerUpCollector.Player = player;
+            }
+        }
+
+        private void SubscribeToOwnerDeath(Player.Player owner)
+        {
+            if (m_deathSubscribedOwner != null)
+            {
+                m_deathSubscribedOwner.OnDeath -= DropWeapon;
+            }
+
+            m_deathSubscribedOwner = owner;
+            if (m_deathSubscribedOwner != null)
+            {
+                m_deathSubscribedOwner.OnDeath += DropWeapon;
             }
         }
 
@@ -169,8 +194,17 @@ namespace Discover.DroneRage.Weapons
             Owner.TrackDamageStats(damageableAffected, hpAffected, targetDied);
         }
         
-        private void OnGameOver(bool victory)
+        private void OnGameOver(bool victory) => DropWeapon();
+
+        private void DropWeapon()
         {
+            // The owner's death and game over can both trigger a drop; only drop once
+            if (m_isDropped)
+            {
+                return;
+            }
+
+            m_isDropped = true;
             _ = m_controlledWeaponVisuals.SpawnDroppedWeapon();
             // Need to call ForceGlobalUpdateTrigger() when disabling an InteractableTriggerBroadcaster since Physics.autoSimulation is set to false
             Oculus.Interaction.InteractableTriggerBroadcaster.ForceGlobalUpdateTriggers();

@@ -113,7 +113,8 @@ namespace Discover.Menus
             }
 
 #if UNITY_EDITOR
-            if (Input.GetKeyUp("m"))
+            // The project only enables the Input System package, so the legacy UnityEngine.Input class throws
+            if (UnityEngine.InputSystem.Keyboard.current?.mKey.wasReleasedThisFrame == true)
             {
                 Debug.Log("Menu key pressed");
                 ToggleMenu();

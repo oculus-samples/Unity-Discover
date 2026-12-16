@@ -43,6 +43,17 @@ namespace MRBike
 
         private void OnVisibilityUpdate()
         {
+            if (!IsVisible)
+            {
+                // Hidden parts can still be held (e.g. the spin pedal when its rotation target is reached):
+                // release them cleanly before deactivating anything, so no interactor is left holding an inactive object.
+                if (m_toggleSelfObject)
+                {
+                    GrabbableReleaseUtility.ReleaseInteractables(gameObject);
+                }
+                GrabbableReleaseUtility.ReleaseInteractables(m_visiblePart);
+            }
+
             if (m_toggleSelfObject)
             {
                 // we enable/disable this component gameObject as some objects have colliders logic and needs to be sync

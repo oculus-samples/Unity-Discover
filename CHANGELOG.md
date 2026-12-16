@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/20/2026
+### Update
+Add the Unity Pipeline package (com.unity.pipeline) so the Unity CLI can drive the Editor.
+Remove orphaned HandWithOffset overrides from OVRCameraRigForMR_Interactions (the working overrides are in DiscoverCameraRig).
+
+### Fixes
+Fix MRBike pedal attach/tighten failing intermittently.
+Fix DroneRage guns not dropping on player death.
+Fix MRBike sinking below the floor: the ISDK locomotor capsule no longer climbs colliders and raises the rig.
+Fix MainMenuController Input exception flooding the Editor console in Play mode.
+
 ## 01/23/2026
 ### Update
 Update to Unity 6000.0.59f2

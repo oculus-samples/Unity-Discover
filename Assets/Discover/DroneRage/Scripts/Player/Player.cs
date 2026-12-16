@@ -180,7 +180,12 @@ namespace Discover.DroneRage.Player
             if (!HasStateAuthority)
                 return;
 
-            Health -= damage;
+            if (Health <= 0)
+            {
+                return;
+            }
+
+            Health = Mathf.Max(0f, Health - damage);
             TakeDamageClientRPC(damage, position, normal);
         }
 
@@ -193,8 +198,16 @@ namespace Discover.DroneRage.Player
 
         private static void OnHealthChanged(Changed<Player> changed)
         {
+            changed.LoadOld();
+            var oldHealth = changed.Behaviour.Health;
+
+            changed.LoadNew();
+            var newHealth = changed.Behaviour.Health;
+
             changed.Behaviour.OnHpChange?.Invoke();
-            if (changed.Behaviour.Health <= 0f)
+
+            // Only die on the transition to 0 so OnDeath fires once per death
+            if (oldHealth > 0f && newHealth <= 0f)
             {
                 changed.Behaviour.Die();
             }
@@ -240,8 +253,6 @@ namespace Discover.DroneRage.Player
 
         private void Die()
         {
-            Health = 0;
-
             Debug.Log("Dying and swapping Player UID: " + PlayerUid + " with: " + PlayersLeft);
 
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");

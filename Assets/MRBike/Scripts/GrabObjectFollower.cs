@@ -28,6 +28,7 @@ namespace MRBike
         private float m_volume = 0;
         private float m_oldDistance = 0;
         private float m_totalRotation = 0;
+        private bool m_rotationTargetHit = false;
 
         public UnityEvent OnRotationTargetHit;
 
@@ -59,23 +60,23 @@ namespace MRBike
             {
                 if (m_rotationOnly)
                 {
+                    if (m_rotationTargetHit)
+                    {
+                        return;
+                    }
+
                     m_totalRotation += Time.deltaTime * m_rotationSpeed;
                     SetDebugText(m_totalRotation.ToString("F2"));
                     transform.Rotate(Vector3.up, m_totalRotation / 30);
 
-                    if (m_rotationTarget > 0)
+                    var targetReached = m_rotationTarget > 0
+                        ? m_totalRotation >= m_rotationTarget
+                        : m_totalRotation <= m_rotationTarget;
+                    if (targetReached)
                     {
-                        if (m_totalRotation >= m_rotationTarget)
-                        {
-                            OnRotationTargetHit.Invoke();
-                        }
-                    }
-                    else
-                    {
-                        if (m_totalRotation <= m_rotationTarget)
-                        {
-                            OnRotationTargetHit.Invoke();
-                        }
+                        // Only fire once: the part stays grabbed until the user releases it.
+                        m_rotationTargetHit = true;
+                        OnRotationTargetHit.Invoke();
                     }
                 }
                 else
